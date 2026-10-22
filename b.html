@@ -34,13 +34,16 @@
 </main>
 <script>
   // The build code lives in the fragment, which never reaches the server. It only goes to the app.
-  var code = location.hash.slice(1);
-  if (/^[A-Za-z0-9_-]{8,}$/.test(code)) {
-    document.getElementById('open').href = 'smithingnotes://b#' + code;
-    document.getElementById('ok').hidden = false;
-  } else {
-    document.getElementById('bad').hidden = false;
+  function show() {
+    var code = location.hash.slice(1);
+    var ok = /^[A-Za-z0-9_-]{8,}$/.test(code);
+    document.getElementById('open').href = ok ? 'smithingnotes://b#' + code : '#';
+    document.getElementById('ok').hidden = !ok;
+    document.getElementById('bad').hidden = ok;
   }
+  show();
+  // a link that only changes the fragment keeps the same page, so check again
+  window.addEventListener('hashchange', show);
 </script>
 </body>
 </html>
